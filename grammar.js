@@ -267,7 +267,7 @@ const diagramItem = ($, definition) => {
     bodyItem($, $.comment),
     bodyItem($, $.common_statement),
     ...bodyRules,
-    $._terminator,
+    bodyItem($, $._terminator),
   );
 };
 
