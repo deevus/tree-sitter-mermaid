@@ -592,8 +592,8 @@ module.exports = grammar({
 
     flow_edge_statement: ($) =>
       prec(PREC.flow_statement, seq(
-        field('source', $.flow_node),
-        repeat1(seq(field('edge', $.flow_edge), field('target', $.flow_node))),
+        field('source', choice($.flow_node, $.flow_node_group)),
+        repeat1(seq(field('edge', $.flow_edge), field('target', choice($.flow_node, $.flow_node_group)))),
         $._terminator,
       )),
 
@@ -647,11 +647,20 @@ module.exports = grammar({
     lean_left_label: ($) => seq('[\\', field('text', optional($.label_text)), '/]'),
     double_circle_label: ($) => seq('(((', field('text', optional($.label_text)), ')))'),
 
+    // a & b --> c
+    flow_node_group: ($) => seq($.flow_node, repeat1(seq('&', $.flow_node))),
+
     flow_edge: ($) =>
       choice(
         seq(optional($.edge_id), field('operator', $.arrow), optional($.edge_label)),
         seq(optional($.edge_id), field('operator', $.arrow_start), optional($.edge_label), field('operator_end', $.arrow)),
+        seq(optional($.edge_id), field('operator', $.arrow_start), field('text', $.edge_text), field('operator_end', $.arrow)),
       ),
+
+    // The text in a -- text --> b, quoted or not.
+    edge_text: ($) => repeat1(choice($.quoted_string, $.html_tag, $.identifier, $.number, alias($._edge_text_token, $.label_text_fragment))),
+
+    _edge_text_token: (_) => token(prec(PREC.unknown, /[^A-Za-z_0-9"<>\s;|=.-][^\s;|]*/)),
 
     edge_id: ($) => seq(field('id', $.identifier), '@'),
 

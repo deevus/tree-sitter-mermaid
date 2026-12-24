@@ -108,3 +108,55 @@ flowchart LR
       (indentation)
       (flow_statement
         (end_statement)))))
+
+==================
+edge text between arrow halves and node groups
+==================
+
+flowchart LR
+  a -- "+ x" --> b
+  a == plain text ==> c
+  x & y --> z
+
+---
+
+(source_file
+  (diagram
+    (flow_diagram
+      (flow_diagram_header
+        (diagram_type)
+        (direction))
+      (flow_statement
+        (flow_edge_statement
+          (flow_node
+            (identifier))
+          (flow_edge
+            (arrow_start)
+            (edge_text
+              (quoted_string))
+            (arrow))
+          (flow_node
+            (identifier))))
+      (flow_statement
+        (flow_edge_statement
+          (flow_node
+            (identifier))
+          (flow_edge
+            (arrow_start)
+            (edge_text
+              (identifier)
+              (identifier))
+            (arrow))
+          (flow_node
+            (identifier))))
+      (flow_statement
+        (flow_edge_statement
+          (flow_node_group
+            (flow_node
+              (identifier))
+            (flow_node
+              (identifier)))
+          (flow_edge
+            (arrow))
+          (flow_node
+            (identifier)))))))

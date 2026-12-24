@@ -1297,6 +1297,37 @@
     }
   },
   {
+    "type": "edge_text",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "html_tag",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "label_text_fragment",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "quoted_string",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "end_statement",
     "named": true,
     "fields": {}
@@ -1777,6 +1808,16 @@
             "named": true
           }
         ]
+      },
+      "text": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "edge_text",
+            "named": true
+          }
+        ]
       }
     },
     "children": {
@@ -1815,6 +1856,10 @@
           {
             "type": "flow_node",
             "named": true
+          },
+          {
+            "type": "flow_node_group",
+            "named": true
           }
         ]
       },
@@ -1824,6 +1869,10 @@
         "types": [
           {
             "type": "flow_node",
+            "named": true
+          },
+          {
+            "type": "flow_node_group",
             "named": true
           }
         ]
@@ -1865,6 +1914,21 @@
         },
         {
           "type": "shape_data",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "flow_node_group",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "flow_node",
           "named": true
         }
       ]
@@ -5423,6 +5487,10 @@
   },
   {
     "type": "#",
+    "named": false
+  },
+  {
+    "type": "&",
     "named": false
   },
   {
