@@ -264,7 +264,7 @@ const diagramItem = ($, definition) => {
 
   return choice(
     $.directive,
-    $.comment,
+    bodyItem($, $.comment),
     bodyItem($, $.common_statement),
     ...bodyRules,
     $._terminator,
@@ -1258,11 +1258,16 @@ module.exports = grammar({
 
     quoted_string: (_) => token(choice(seq('"', /([^"\\]|\\.)*/, '"'), seq("'", /([^'\\]|\\.)*/, "'"))),
 
-    label_text: ($) => repeat1(choice($.html_tag, $.label_text_fragment)),
+    label_text: ($) => choice($._quoted_label_text, repeat1(choice($.html_tag, $.label_text_fragment))),
+
+    // Mermaid lets a quoted label hold characters that end an unquoted one, such as ; ) ] } |.
+    _quoted_label_text: ($) => seq('"', repeat(choice($.html_tag, alias($._quoted_label_fragment, $.label_text_fragment))), '"'),
+
+    _quoted_label_fragment: (_) => token(prec(PREC.remainder, /[^"<\n\r]+|</)),
 
     html_tag: (_) => token(prec(1, /<\/?[A-Za-z][A-Za-z0-9-]*(?:[ \t\f]+[^<>\n\r;]*)?[ \t\f]*\/?>/)),
 
-    label_text_fragment: (_) => token(prec(PREC.remainder, /[^<\]\)\}\|\n\r;]+|</)),
+    label_text_fragment: (_) => token(prec(PREC.remainder, /[^<\]\)\}\|\n\r;"][^<\]\)\}\|\n\r;]*|</)),
 
     identifier: (_) => token(/[A-Za-z_][A-Za-z0-9_]*/),
 
